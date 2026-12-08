@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tamkeen Homepage – Direction 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css?v=1">
+<link rel="stylesheet" href="d2.css?v=15">
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="hd" id="hd">
+  <div class="hdin">
+    <a class="logo" href="#about" aria-label="Tamkeen home"><img class="lw" src="../facelift/img/logo-en-white.webp" alt="Tamkeen"><img class="ld" src="logo-en-navy.png" alt=""></a>
+    <nav class="nav" aria-label="Main" onclick="document.getElementById('hd').classList.remove('open')"><a href="#about">About Us</a><a href="#programs">Support Programs</a><a href="#news">Business Insights</a><a href="#">Skills Bahrain</a><a href="#contact">Contact Us</a></nav>
+    <div class="hdr"><a href="#" lang="ar">عربي</a><a class="login" href="#">Log in</a><button class="burger" aria-label="Menu" aria-expanded="false" onclick="const o=document.getElementById('hd').classList.toggle('open');this.setAttribute('aria-expanded',o)">☰</button></div>
+  </div>
+</header>
+
+<main>
+<!-- BANNER: main message, the brand mark opens into the description -->
+<section class="zoom intro" id="about">
+  <div class="pin">
+    <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+    <h1 class="sr">Driving Growth</h1>
+    <span class="side l" aria-hidden="true">Driving</span><span class="side r" aria-hidden="true">Growth</span>
+    <div class="media"><img src="../assets/img/297A4941-copy.jpg" alt="A young Bahraini professional working on a tablet"></div>
+    <div class="over"><p>We enable growth and prosperity for Bahrain, making the private sector the engine of the economy and Bahraini talent the first choice.</p><a class="btn" href="#">About Tamkeen →</a></div>
+  </div>
+</section>
+
+<!-- QUIZ (gradient): the question, then a row of answer cards -->
+<section class="quiz band" id="quiz">
+  <div class="aurora" aria-hidden="true"><i></i><i></i></div>
+  <div class="wrap" id="finder">
+    <div class="steps" id="steps" aria-hidden="true"></div>
+    <div class="qhead">
+      <h2 id="q" aria-live="polite">What would you like to do?</h2>
+      <button class="back" id="back" hidden>← Back</button>
+    </div>
+    <div class="answers" id="answers"></div>
+    <div class="results" id="results" aria-live="polite"></div>
+    <button class="all" id="allmore" data-all>Browse all 19 programs <span>→</span></button>
+  </div>
+</section>
+
+<!-- PROGRAMS (white): one open, two folded -->
+<section class="prog" id="programs" data-tone="light">
+  <div class="wrap">
+    <h2 class="split">Support programs</h2>
+    <div class="acc" id="acc"></div>
+  </div>
+</section>
+
+<!-- IMPACT (gradient): heading stays, numbers scroll past on the right -->
+<section class="impact band" id="impact">
+  <div class="aurora" aria-hidden="true"><i></i><i></i></div>
+  <div class="wrap proofs">
+    <h2 class="split">Our impact</h2>
+    <div>
+      <div class="proof rv"><b><span data-to="300">300</span>K+</b><p>Opportunities created for Bahrainis</p></div>
+      <div class="proof rv"><b><span data-to="233">233</span>K+</b><p>Individuals supported</p></div>
+      <div class="proof rv"><b><span data-to="92">92</span>K+</b><p>Enterprises supported</p></div>
+      <div class="proof rv"><b><small>BHD</small> <span data-to="2.6">2.6</span>bn</b><p>Invested since our foundation</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES (light blue): one at a time -->
+<section class="stories" id="stories" data-tone="light">
+  <div class="wrap">
+    <div class="row-head">
+      <h2 class="split">Case studies</h2>
+      <div class="arrows">
+        <button class="arrow" id="cprev" aria-label="Previous case">←</button>
+        <button class="arrow" id="cnext" aria-label="Next case">→</button>
+      </div>
+    </div>
+    <div class="slides" id="slides" tabindex="0" aria-label="Case studies"></div>
+    <div class="viewall"><a class="btn ghost" href="#">View all →</a></div>
+  </div>
+</section>
+
+<!-- PARTNERS: moving strip -->
+<section class="partners" id="partners" data-tone="light">
+  <div class="wrap">
+    <h2 class="split">Trusted by partners in Bahrain and beyond</h2>
+    <p class="lead rv">Banks, training providers and technology companies work with us to open more opportunities.</p>
+  </div>
+  <div class="marquee"><div class="track" id="logos"></div></div>
+</section>
+
+<!-- NEWS + EVENTS -->
+<section class="news" id="news" data-tone="light">
+  <div class="wrap row-head">
+    <h2 class="split">News &amp; events</h2>
+    <div class="arrows">
+      <button class="arrow" id="prev" aria-label="Previous">←</button>
+      <button class="arrow" id="next" aria-label="Next">→</button>
+    </div>
+  </div>
+  <div class="rail" id="rail" tabindex="0" aria-label="News and events">
+    <a class="nc lg" href="#"><figure><img src="img/news-team.jpg" alt=""></figure><p class="meta"><span class="kind">News</span><time>2 December 2026</time></p><h3>New program helps Bahraini enterprises adopt digital tools and AI</h3></a>
+    <a class="nc ev sm" href="#"><figure><b>15</b><span>December</span></figure><p class="meta"><span class="kind">Event</span><time>10:00 · Online</time></p><h3>Virtual Introductory Session – Arabic</h3></a>
+    <a class="nc tl" href="#"><figure><img src="../assets/img/FOTC3121-copy.jpg" alt=""></figure><p class="meta"><span class="kind">News</span><time>24 November 2026</time></p><h3>Agreement signed to expand training for Bahraini jobseekers</h3></a>
+    <a class="nc ev sm" href="#"><figure><b>22</b><span>December</span></figure><p class="meta"><span class="kind">Event</span><time>10:00 · Online</time></p><h3>Virtual Introductory Session – English</h3></a>
+    <a class="nc lg" href="#"><figure><img src="../assets/img/Nuof-Al-Huseini-Naseem-International-School-729x487.jpg" alt=""></figure><p class="meta"><span class="kind">News</span><time>18 November 2026</time></p><h3>More than one thousand Bahrainis complete specialised training</h3></a>
+    <a class="nc ev sm" href="#"><figure><b>05</b><span>January</span></figure><p class="meta"><span class="kind">Event</span><time>10:00 · Online</time></p><h3>Virtual Introductory Session – Arabic</h3></a>
+    <a class="nc tl" href="#"><figure><img src="../assets/img/Business-Growth-copy_-copy-1.jpg" alt=""></figure><p class="meta"><span class="kind">News</span><time>9 November 2026</time></p><h3>Applications open for SME support programs</h3></a>
+  </div>
+  <div class="wrap viewall"><a class="btn ghost" href="#">View all →</a></div>
+</section>
+
+<!-- HELP -->
+<div class="deep two">
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <section class="hub" id="contact">
+    <div class="wrap">
+      <div class="row-head"><h2 class="split">How can we help?</h2></div>
+      <div class="duo">
+        <div class="big-card rv">
+          <div><h3>Visit us</h3><p class="hours">Service hours: Sunday to Thursday, 08:00–15:30</p></div>
+          <div class="places">
+            <div><b>Seef Mall <span>· Next to Gate 10</span></b><p>Service Center</p><a href="#">Directions →</a></div>
+            <div><b>Bahrain Chamber Building</b><p>Service Center</p><a href="#">Directions →</a></div>
+          </div>
+        </div>
+        <a class="big-card rv" href="#">
+          <h3>Contact us</h3>
+          <p>Ask a question, make a complaint or a suggestion, report a violation and more.</p>
+          <span class="go">→</span>
+        </a>
+      </div>
+      <div class="tiles">
+        <a class="tile rv" href="#">
+          <svg viewBox="0 0 24 24"><path d="M12 4v16M8 20h8M5 7h14M5 7l-3 6a3.200 3.200 0 006 0zM19 7l-3 6a3.200 3.200 0 006 0z"/></svg>
+          <h3>Laws &amp; regulations</h3><span class="go">→</span>
+        </a>
+        <a class="tile rv" href="#">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.500 2.500 3.600 5.500 3.600 9S14.500 18.500 12 21c-2.500-2.500-3.600-5.500-3.600-9S9.500 5.500 12 3z"/></svg>
+          <h3>Sustainable development</h3><span class="go">→</span>
+        </a>
+        <a class="tile rv" href="#">
+          <svg viewBox="0 0 24 24"><rect x="6.500" y="3" width="11" height="18" rx="2.500"/><path d="M11 18h2"/></svg>
+          <h3>Tamkeen App</h3><span class="go">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="useful" id="useful">
+      <div><b>Is this page useful to you?</b><p>Share your feedback so we can improve your experience.</p></div>
+      <div><button>Yes</button><button>No</button></div>
+    </div>
+    <div class="cols">
+      <div class="brand">
+        <img class="flogo" src="../facelift/img/logo-en-white.webp" alt="Tamkeen">
+        <div class="social">
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M13.500 21v-7h2.400l.4-3h-2.800V9.100c0-.9.3-1.500 1.600-1.500h1.300V4.900c-.6-.1-1.3-.2-2-.2-2 0-3.400 1.200-3.400 3.500V11H8.700v3H11v7z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.600"/><path d="M16.800 7.300v.1"/></svg></a>
+          <a href="#" aria-label="X"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M7 10v8M7 6.500v.1M11.500 18v-8M11.500 13c0-4 6-4.500 6 .5V18"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="M10.500 9.500l4 2.500-4 2.500z"/></svg></a>
+        </div>
+        <img class="gptw" src="../facelift/img/work.png" alt="Great Place To Work certified">
+      </div>
+      <nav aria-label="About"><h4>About</h4><a href="#">About Tamkeen</a><a href="#">Success Stories</a><a href="#">Women Empowerment</a><a href="#">Customer Promise</a><a href="#">Press Releases</a><a href="#">Careers</a><a href="#">Kawader ↗</a></nav>
+      <nav aria-label="Contact"><h4>Contact</h4><a href="#">Contact Us</a><a href="#">Book An Appointment ↗</a><a href="#">Report A Violation</a></nav>
+      <nav aria-label="Policies"><h4>Policies</h4><a href="#">Privacy Policy</a><a href="#">Terms of Use</a><a href="#">Cookies</a><a href="#">Violations</a><a href="#">Site Map</a><a href="#">Our Brand</a><a href="#">Quality Policy (PDF 163KB)</a><a href="#">Website Statistics</a></nav>
+      <div class="sub">
+        <h3>Subscribe to our newsletter</h3>
+        <form onsubmit="event.preventDefault();this.innerHTML='<b>Thank you. This is a prototype, nothing was sent.</b>'"><input type="text" required placeholder="Name" aria-label="Name"><input type="email" required placeholder="Email" aria-label="Email"><button>Submit</button></form>
+      </div>
+    </div>
+    <div class="legal"><p>www.tamkeen.bh is the only official domain of the Labour Fund “Tamkeen”</p><p>© 2026 Tamkeen. All rights reserved. Page last updated on 28 September 2026.</p></div>
+  </div>
+</footer>
+
+<dialog id="allbox">
+  <div class="dh"><h3>All programs</h3><button data-close aria-label="Close">✕</button></div>
+  <div class="tabs" id="tabs"></div>
+  <div class="grid" id="grid"></div>
+</dialog>
+
+<script src="finder-data.js"></script>
+<script src="d2.js?v=10"></script>
+</body>
+</html>
