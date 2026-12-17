@@ -7,32 +7,28 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
 const MOD = "M51.05,648.34l410.05-316.28c57.89-43.42,92.26-112.76,92.26-185.13V48.34L143.32,364.62c-57.89,43.42-92.26,112.76-92.26,185.13v98.59Z";
 
-/* ---------- finder: a field for the first question, then plain answers, then one program ---------- */
+/* ---------- finder: the answers to each question are visible straight away, then one program ---------- */
 let path = [];
-const hero = $(".hero"), ask = $("#ask"), menu = $("#menu"), results = $("#results"), answers = $("#answers");
+const hero = $(".hero"), results = $("#results"), answers = $("#answers");
 const nodeAt = p => p.reduce((n, i) => n.o[i].x, TREE);
 const short = id => P[id].n.replace(/ \(.*\)/, "");
 const options = n => n.o.map((o, i) => `<button style="animation-delay:${i * 40}ms" data-opt="${i}">${o.l}</button>`).join("");
-function openMenu(open) { menu.hidden = !open; ask.setAttribute("aria-expanded", open); }
+const others = n => [...new Set([...n.top.slice(1), ...n.also])];
+const more = n => others(n).length ? `<div class="more"><h3>${others(n).length > 1 ? "Other programs that may fit" : "Another program that may fit"}</h3><div>${others(n).map(id => `<a href="${url(id)}" target="_blank" rel="noopener"><b>${short(id)}</b><i aria-hidden="true">→</i></a>`).join("")}</div></div>` : "";
 function result(n) {
   const id = n.top[0], p = P[id];
-  return `<article class="fit"><span class="pl">${PL[p.pl]}</span><h2>${short(id)}</h2><p>${p.d}</p><p class="fact">${p.f}</p><a class="btn" href="${url(id)}" target="_blank" rel="noopener">View program →</a></article>
-    <p class="after">Not sure this is right? <a href="#contact">Talk to a Tamkeen advisor</a>.</p>`;
+  return `<article class="fit"><span class="pl">${PL[p.pl]}</span><h2>${short(id)}</h2><p>${p.d}</p><div class="act"><a class="btn" href="${url(id)}" target="_blank" rel="noopener">View program →</a><p class="after">Not sure this is right? <a href="#contact">Talk to a Tamkeen advisor</a>.</p></div></article>${more(n)}`;
 }
 function render() {
   const n = nodeAt(path), done = !!n.r, first = !path.length;
-  $("#q").textContent = done ? "This program fits you" : n.q;
+  $("#q").textContent = done ? (others(n).length ? "Your best match" : "This program fits you") : n.q;
   hero.classList.toggle("has-res", done);
   $("#back").hidden = first;
   $("#back").textContent = done ? "↺ Start over" : "← Back";
-  $(".askwrap").hidden = !first;
-  answers.hidden = first || done;
-  answers.innerHTML = first || done ? "" : options(n);
+  answers.hidden = done;
+  answers.innerHTML = done ? "" : options(n);
   results.innerHTML = done ? result(n) : "";
-  if (first) menu.innerHTML = options(n);
-  openMenu(false);
 }
-ask.addEventListener("click", () => openMenu(menu.hidden));
 $("#finder").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.opt !== undefined) path.push(+b.dataset.opt);
@@ -40,8 +36,6 @@ $("#finder").addEventListener("click", e => {
   else return;
   render();
 });
-document.addEventListener("click", e => { if (e.target.isConnected && !e.target.closest(".askwrap")) openMenu(false); });
-document.addEventListener("keydown", e => { if (e.key === "Escape") openMenu(false); });
 render();
 
 /* outline marks that drift with the pointer */
@@ -79,35 +73,43 @@ box.addEventListener("click", e => {
 const LOGOS = ["bbk", "bibf", "coursera", "export-bahrain", "general-assembly", "hope", "kfh", "localized", "skills-union", "zoho"];
 $("#logos").innerHTML = LOGOS.map(l => `<div><img class="${l}" src="../assets/img/partners/${l}.png" alt="${l.replace(/-/g, " ")}"></div>`).join("");
 
-/* ---------- case studies ---------- */
+/* ---------- success stories: video cards in a horizontal slider ---------- */
+/* stills stand in for the videos; names and roles from the stories published on tamkeen.bh/en/success-stories */
 const CASES = [
-  ["Malak Faisal", "From training to a career in data: new skills, then a data analyst role at BNET.", "Individual Support", "Malak-Faisal-BNET-729x486.jpg"],
-  ["Kawthar Alsaffar", "Turning an idea into a business: founded Mint Mail Box and reached its first customers.", "Enterprise Growth", "Kawthar-Alsaffar-729x513.jpg"],
-  ["Isa Almannai", "Moving into cyber security: trained for a specialist role at BEYON Cyber.", "Talent Empowerment", "Isa-Al-Mannai-729x491.jpg"],
-  ["Nezar Al-Saie", "Investing in technology to grow: Kalaam Telecom expanded its team and tools.", "Enterprise Growth", "Nezar-Al-Saie-729x474.jpg"],
-  ["Hamza AlGhatam", "Building a tech product from Bahrain: taking FACEKI from an idea to the market.", "Enterprise Growth", "FACEKI-Hamza-AlGhatam-729x486.jpg"]
+  ["Malak Faisal", "Data Analyst – BNET", "Individuals", "Malak-Faisal-BNET-729x486.jpg", "bnet-ga-alumni"],
+  ["Kawthar Alsaffar", "Founder – Mint Mail Box", "Enterprises", "Kawthar-Alsaffar-729x513.jpg", "founder-of-mint-mail-box"],
+  ["Isa Almannai", "Cyber Security Specialist – BEYON Cyber", "Individuals", "Isa-Al-Mannai-729x491.jpg", "sans-alumni"],
+  ["Nezar Al-Saie", "Founder – Kalaam Telecom", "Enterprises", "Nezar-Al-Saie-729x474.jpg", "kalaam-telecom"],
+  ["Hamza AlGhatam", "CEO – FACEKI", "Enterprises", "FACEKI-Hamza-AlGhatam-729x486.jpg", "ceo-of-faceki"]
 ];
-$("#caselist").innerHTML = CASES.map(([who, text, tag, img], i) => `<a class="case rv" href="#"><figure><img src="../assets/img/${img}" alt="${who}"></figure><div><span class="num">${i + 1}/${CASES.length}</span><h3>${who}</h3><p>${text}</p><span class="tag">${tag}</span></div></a>`).join("");
+const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.500v11l9-5.500z"/></svg>';
+$("#vrail").innerHTML = CASES.map(([who, role, kind, img, page]) => `<article class="vcard">
+  <a class="vid" href="https://tamkeen.bh/en/success-stories/${page}/" target="_blank" rel="noopener" aria-label="Watch the story of ${who}"><img src="../assets/img/${img}" alt=""><i>${PLAY}</i></a>
+  <div class="vinfo"><div><span class="kind">${kind}</span><h3>${who}</h3><p>${role}</p></div><a class="pill" href="https://tamkeen.bh/en/success-stories/${page}/" target="_blank" rel="noopener">Read story <span aria-hidden="true">→</span></a></div>
+</article>`).join("");
 
-/* ---------- news: arrows and mouse drag (touch swipes natively) ---------- */
-const rail = $("#rail"), prev = $("#prev"), next = $("#next");
-const ends = () => { prev.disabled = rail.scrollLeft < 4; next.disabled = rail.scrollLeft > rail.scrollWidth - rail.clientWidth - 4; };
-const move = dir => rail.scrollBy({ left: dir * Math.min(600, rail.clientWidth * .8), behavior: reduce ? "auto" : "smooth" });
-prev.addEventListener("click", () => move(-1));
-next.addEventListener("click", () => move(1));
-rail.addEventListener("scroll", ends, { passive: true });
-let from = null, dragged = false;
-rail.addEventListener("pointerdown", e => { if (e.pointerType === "mouse" && e.button === 0) { from = [e.clientX, rail.scrollLeft]; dragged = false; } });
-addEventListener("pointermove", e => {
-  if (!from) return;
-  const dx = e.clientX - from[0];
-  if (Math.abs(dx) > 5) { dragged = true; rail.classList.add("dragging"); }
-  rail.scrollLeft = from[1] - dx;
-});
-addEventListener("pointerup", () => { from = null; rail.classList.remove("dragging"); });
-rail.addEventListener("click", e => { if (dragged) { e.preventDefault(); dragged = false; } }, true);
-rail.addEventListener("dragstart", e => e.preventDefault());
-ends();
+/* ---------- sliders: arrows and mouse drag (touch swipes natively) ---------- */
+function slider(rail, prev, next) {
+  const ends = () => { prev.disabled = rail.scrollLeft < 4; next.disabled = rail.scrollLeft > rail.scrollWidth - rail.clientWidth - 4; };
+  const move = dir => rail.scrollBy({ left: dir * Math.min(620, rail.clientWidth * .8), behavior: reduce ? "auto" : "smooth" });
+  prev.addEventListener("click", () => move(-1));
+  next.addEventListener("click", () => move(1));
+  rail.addEventListener("scroll", ends, { passive: true });
+  let from = null, dragged = false;
+  rail.addEventListener("pointerdown", e => { if (e.pointerType === "mouse" && e.button === 0) { from = [e.clientX, rail.scrollLeft]; dragged = false; } });
+  addEventListener("pointermove", e => {
+    if (!from) return;
+    const dx = e.clientX - from[0];
+    if (Math.abs(dx) > 5) { dragged = true; rail.classList.add("dragging"); }
+    rail.scrollLeft = from[1] - dx;
+  });
+  addEventListener("pointerup", () => { from = null; rail.classList.remove("dragging"); });
+  rail.addEventListener("click", e => { if (dragged) { e.preventDefault(); dragged = false; } }, true);
+  rail.addEventListener("dragstart", e => e.preventDefault());
+  addEventListener("resize", ends);
+  ends();
+}
+slider($("#vrail"), $("#sprev"), $("#snext"));
 
 /* ---------- footer feedback (prototype) ---------- */
 $("#useful").addEventListener("click", e => { if (e.target.closest("button")) $("#useful").innerHTML = "<b>Thank you. This is a prototype, nothing was sent.</b>"; });
@@ -193,6 +195,6 @@ function onScroll() {
 }
 let tick = false;
 addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; onScroll(); }); } }, { passive: true });
-addEventListener("resize", () => { onScroll(); ends(); });
-addEventListener("load", () => { onScroll(); ends(); });
+addEventListener("resize", onScroll);
+addEventListener("load", onScroll);
 onScroll();

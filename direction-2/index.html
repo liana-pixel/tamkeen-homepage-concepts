@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="base.css?v=1">
-<link rel="stylesheet" href="d2.css?v=15">
+<link rel="stylesheet" href="d2.css?v=25">
 </head>
 <body>
 <div class="progress" id="progress" aria-hidden="true"></div>
@@ -55,32 +55,28 @@
   </div>
 </section>
 
-<!-- IMPACT (gradient): heading stays, numbers scroll past on the right -->
+<!-- IMPACT (gradient): four numbers in one row, one screen -->
 <section class="impact band" id="impact">
   <div class="aurora" aria-hidden="true"><i></i><i></i></div>
-  <div class="wrap proofs">
+  <div class="wrap">
     <h2 class="split">Our impact</h2>
-    <div>
+    <div class="proofs">
       <div class="proof rv"><b><span data-to="300">300</span>K+</b><p>Opportunities created for Bahrainis</p></div>
       <div class="proof rv"><b><span data-to="233">233</span>K+</b><p>Individuals supported</p></div>
       <div class="proof rv"><b><span data-to="92">92</span>K+</b><p>Enterprises supported</p></div>
-      <div class="proof rv"><b><small>BHD</small> <span data-to="2.6">2.6</span>bn</b><p>Invested since our foundation</p></div>
+      <div class="proof rv"><b><small>BHD</small><span data-to="2.6">2.6</span>bn</b><p>Invested since our foundation</p></div>
     </div>
   </div>
 </section>
 
-<!-- CASE STUDIES (light blue): one at a time -->
+<!-- SUCCESS STORIES (light blue): photo, quote, who it is -->
 <section class="stories" id="stories" data-tone="light">
   <div class="wrap">
     <div class="row-head">
-      <h2 class="split">Case studies</h2>
-      <div class="arrows">
-        <button class="arrow" id="cprev" aria-label="Previous case">←</button>
-        <button class="arrow" id="cnext" aria-label="Next case">→</button>
-      </div>
+      <h2 class="split">Success stories</h2>
     </div>
-    <div class="slides" id="slides" tabindex="0" aria-label="Case studies"></div>
-    <div class="viewall"><a class="btn ghost" href="#">View all →</a></div>
+    <div class="say" id="say" aria-roledescription="carousel" aria-label="Success stories"></div>
+    <div class="more-stories"><a class="btn ghost" href="https://tamkeen.bh/en/success-stories/" target="_blank" rel="noopener">Explore all stories →</a></div>
   </div>
 </section>
 
@@ -93,47 +89,61 @@
   <div class="marquee"><div class="track" id="logos"></div></div>
 </section>
 
-<!-- NEWS + EVENTS -->
+<!-- NEWS (plain list) | EVENTS (navy widget) -->
 <section class="news" id="news" data-tone="light">
-  <div class="wrap row-head">
-    <h2 class="split">News &amp; events</h2>
-    <div class="arrows">
-      <button class="arrow" id="prev" aria-label="Previous">←</button>
-      <button class="arrow" id="next" aria-label="Next">→</button>
+  <div class="wrap">
+    <h2 class="split">Resources</h2>
+    <div class="split2">
+      <div class="feed">
+        <div class="list">
+        <a class="rv" href="#"><img class="sq" src="img/news-team.jpg" alt=""><div><h3>New program helps Bahraini enterprises adopt digital tools and AI</h3><time>2 December 2026</time></div></a>
+        <a class="rv" href="#"><img class="sq" src="../assets/img/FOTC3121-copy.jpg" alt=""><div><h3>Agreement signed to expand training for Bahraini jobseekers</h3><time>24 November 2026</time></div></a>
+        <a class="rv" href="#"><img class="sq" src="../assets/img/Nuof-Al-Huseini-Naseem-International-School-729x487.jpg" alt=""><div><h3>More than one thousand Bahrainis complete specialised training</h3><time>18 November 2026</time></div></a>
+        </div>
+        <a class="btn ghost" href="#">All news →</a>
+      </div>
+      <div class="widget">
+        <h3>Upcoming events</h3>
+        <div class="list">
+        <a class="rv" href="#"><span class="sq date"><b>15</b>Dec</span><div><h3>Virtual Introductory Session – Arabic</h3><time>10:00 · Online</time></div></a>
+        <a class="rv" href="#"><span class="sq date"><b>22</b>Dec</span><div><h3>Virtual Introductory Session – English</h3><time>10:00 · Online</time></div></a>
+        <a class="rv" href="#"><span class="sq date"><b>05</b>Jan</span><div><h3>Virtual Introductory Session – Arabic</h3><time>10:00 · Online</time></div></a>
+        </div>
+        <a class="all-ev" href="#">All events →</a>
+      </div>
     </div>
   </div>
-  <div class="rail" id="rail" tabindex="0" aria-label="News and events">
-    <a class="nc lg" href="#"><figure><img src="img/news-team.jpg" alt=""></figure><p class="meta"><span class="kind">News</span><time>2 December 2026</time></p><h3>New program helps Bahraini enterprises adopt digital tools and AI</h3></a>
-    <a class="nc ev sm" href="#"><figure><b>15</b><span>December</span></figure><p class="meta"><span class="kind">Event</span><time>10:00 · Online</time></p><h3>Virtual Introductory Session – Arabic</h3></a>
-    <a class="nc tl" href="#"><figure><img src="../assets/img/FOTC3121-copy.jpg" alt=""></figure><p class="meta"><span class="kind">News</span><time>24 November 2026</time></p><h3>Agreement signed to expand training for Bahraini jobseekers</h3></a>
-    <a class="nc ev sm" href="#"><figure><b>22</b><span>December</span></figure><p class="meta"><span class="kind">Event</span><time>10:00 · Online</time></p><h3>Virtual Introductory Session – English</h3></a>
-    <a class="nc lg" href="#"><figure><img src="../assets/img/Nuof-Al-Huseini-Naseem-International-School-729x487.jpg" alt=""></figure><p class="meta"><span class="kind">News</span><time>18 November 2026</time></p><h3>More than one thousand Bahrainis complete specialised training</h3></a>
-    <a class="nc ev sm" href="#"><figure><b>05</b><span>January</span></figure><p class="meta"><span class="kind">Event</span><time>10:00 · Online</time></p><h3>Virtual Introductory Session – Arabic</h3></a>
-    <a class="nc tl" href="#"><figure><img src="../assets/img/Business-Growth-copy_-copy-1.jpg" alt=""></figure><p class="meta"><span class="kind">News</span><time>9 November 2026</time></p><h3>Applications open for SME support programs</h3></a>
-  </div>
-  <div class="wrap viewall"><a class="btn ghost" href="#">View all →</a></div>
 </section>
 
-<!-- HELP -->
+<!-- GET IN TOUCH + EXPLORE MORE: two sections on one gradient -->
 <div class="deep two">
   <div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <section class="hub" id="contact">
     <div class="wrap">
-      <div class="row-head"><h2 class="split">How can we help?</h2></div>
+      <div class="row-head"><h2 class="split">Get in touch</h2></div>
       <div class="duo">
-        <div class="big-card rv">
-          <div><h3>Visit us</h3><p class="hours">Service hours: Sunday to Thursday, 08:00–15:30</p></div>
-          <div class="places">
-            <div><b>Seef Mall <span>· Next to Gate 10</span></b><p>Service Center</p><a href="#">Directions →</a></div>
-            <div><b>Bahrain Chamber Building</b><p>Service Center</p><a href="#">Directions →</a></div>
+        <div class="addr">
+          <div class="big-card rv">
+            <div><h3>Seef Mall</h3><p>Service Center · Next to Gate 10</p><p class="hrs">Service hours: Sunday to Thursday, 08:00–15:30</p></div>
+            <a href="#">Directions →</a>
+          </div>
+          <div class="big-card rv">
+            <div><h3>Bahrain Chamber Building</h3><p>Service Center</p><p class="hrs">Service hours: Sunday to Thursday, 08:00–15:30</p></div>
+            <a href="#">Directions →</a>
           </div>
         </div>
-        <a class="big-card rv" href="#">
+        <a class="big-card reach rv" href="#">
           <h3>Contact us</h3>
-          <p>Ask a question, make a complaint or a suggestion, report a violation and more.</p>
+          <p>Ask a question, make a complaint or suggestion and more.</p>
           <span class="go">→</span>
         </a>
       </div>
+    </div>
+  </section>
+
+  <section class="explore" id="explore">
+    <div class="wrap">
+      <h2 class="split">Explore more</h2>
       <div class="tiles">
         <a class="tile rv" href="#">
           <svg viewBox="0 0 24 24"><path d="M12 4v16M8 20h8M5 7h14M5 7l-3 6a3.200 3.200 0 006 0zM19 7l-3 6a3.200 3.200 0 006 0z"/></svg>
@@ -190,6 +200,6 @@
 </dialog>
 
 <script src="finder-data.js"></script>
-<script src="d2.js?v=10"></script>
+<script src="d2.js?v=15"></script>
 </body>
 </html>

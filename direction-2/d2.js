@@ -11,11 +11,14 @@ let path = [];
 const results = $("#results"), answers = $("#answers");
 const nodeAt = p => p.reduce((n, i) => n.o[i].x, TREE);
 const short = id => P[id].n.replace(/ \(.*\)/, "");
+/* every other matching program, best first: the rest of "top", then "also" */
+const others = n => [...new Set([...n.top.slice(1), ...n.also])];
+const more = n => others(n).length ? `<div class="res-more"><h4>${others(n).length > 1 ? "Other programs that may fit" : "Another program that may fit"}</h4><div>${others(n).map(id => `<a href="${url(id)}" target="_blank" rel="noopener"><b>${short(id)}</b><i aria-hidden="true">→</i></a>`).join("")}</div></div>` : "";
 function result(n) {
   const id = n.top[0], p = P[id];
   return `<article class="res"><h3>${short(id)}</h3>
-    <div class="res-info"><div><span>Program type</span><p>${PL[p.pl]}</p></div><div><span>What it is</span><p>${p.d}</p></div><div><span>What you get</span><p>${p.f}</p></div></div>
-    <div class="res-act"><a class="btn" href="${url(id)}" target="_blank" rel="noopener">View program →</a><p>Not sure this is right? <a href="#contact">Talk to a Tamkeen advisor</a>.</p></div></article>`;
+    <p class="res-d">${p.d}</p>
+    <div class="res-act"><a class="btn" href="${url(id)}" target="_blank" rel="noopener">View program →</a><p>Not sure this is right? <a href="#contact">Talk to a Tamkeen advisor</a>.</p></div>${more(n)}</article>`;
 }
 /* one line icon per first answer, in the order of TREE.o */
 const ICONS = [
@@ -28,7 +31,7 @@ const ICONS = [
 const depth = n => n.r ? 0 : 1 + Math.max(...n.o.map(o => depth(o.x)));
 function render() {
   const n = nodeAt(path), done = !!n.r, first = !path.length;
-  $("#q").textContent = done ? "This program fits you" : n.q;
+  $("#q").textContent = done ? (others(n).length ? "Your best match" : "This program fits you") : n.q;
   $("#steps").innerHTML = Array.from({ length: path.length + depth(n) }, (_, i) => `<i class="${i < path.length ? "on" : ""}"></i>`).join("");
   $("#finder").classList.toggle("done", done);
   $("#back").hidden = first;
@@ -97,36 +100,30 @@ const CASES = [
     text: "FACEKI is an AI-powered identity verification platform. Tamkeen was its launch customer and supported its early growth.",
     result: "1,000+ clients across 98 countries" }
 ];
-const slides = $("#slides");
-slides.innerHTML = CASES.map(c => `<article class="story"><figure><img src="../assets/img/${c.img}" alt="${c.who}"></figure><div><span class="tag">${c.tag}</span><h3>${c.who}</h3><p class="role">${c.role}</p><p class="story-text">${c.text}</p><dl><dt>Result</dt><dd>${c.result}</dd></dl><a class="btn" href="https://tamkeen.bh/en/success-stories/${c.page}/" target="_blank" rel="noopener" aria-label="Read the case study: ${c.who}">Read case study →</a></div></article>`).join("");
-
-/* ---------- arrows for case studies and news ---------- */
-function arrows(track, prev, next, step) {
-  const ends = () => { prev.disabled = track.scrollLeft < 4; next.disabled = track.scrollLeft > track.scrollWidth - track.clientWidth - 4; };
-  const move = dir => track.scrollBy({ left: dir * step(), behavior: reduce ? "auto" : "smooth" });
-  prev.addEventListener("click", () => move(-1));
-  next.addEventListener("click", () => move(1));
-  track.addEventListener("scroll", ends, { passive: true });
-  addEventListener("resize", ends);
-  addEventListener("load", ends);
-  ends();
+/* dummy quotes until the client sends real ones */
+const QUOTES = [
+  "The training gave me the skills and the confidence to step straight into a data role.",
+  "I had an idea from my own experience. The mentoring helped me turn it into a business.",
+  "The cyber security training opened the door to the specialist job I wanted.",
+  "Building our team's skills has been part of how we grew across the region.",
+  "Early support let us launch our product and take it to clients abroad."
+];
+const say = $("#say");
+const story = c => `https://tamkeen.bh/en/success-stories/${c.page}/`;
+say.innerHTML = `<div class="shots">${CASES.map(c => `<img src="../assets/img/${c.img}" alt="${c.who}">`).join("")}</div>
+  <div class="said">
+    <div class="quotes">${CASES.map((c, i) => `<figure><blockquote>“${QUOTES[i]}”</blockquote><figcaption><b>${c.who}</b><span>${c.role}</span></figcaption><a class="btn" href="${story(c)}" target="_blank" rel="noopener" aria-label="Read the story of ${c.who}">Read story →</a></figure>`).join("")}</div>
+    <div class="turn"><div class="dots" aria-hidden="true">${CASES.map(() => "<i></i>").join("")}</div><div class="arrows"><button data-step="-1" aria-label="Previous story">←</button><button data-step="1" aria-label="Next story">→</button></div></div>
+  </div>`;
+const shots = [...say.querySelectorAll(".shots img")], quotes = [...say.querySelectorAll(".quotes figure")], dots = [...say.querySelectorAll(".dots i")];
+let at = 0;
+function show(i) {
+  at = (i + CASES.length) % CASES.length;
+  [shots, quotes, dots].forEach(set => set.forEach((el, k) => el.classList.toggle("on", k === at)));
+  quotes.forEach((q, k) => q.inert = k !== at);
 }
-const rail = $("#rail");
-arrows(slides, $("#cprev"), $("#cnext"), () => slides.clientWidth + 24);
-arrows(rail, $("#prev"), $("#next"), () => Math.min(600, rail.clientWidth * .8));
-
-/* news can also be dragged with the mouse (touch swipes natively) */
-let from = null, dragged = false;
-rail.addEventListener("pointerdown", e => { if (e.pointerType === "mouse" && e.button === 0) { from = [e.clientX, rail.scrollLeft]; dragged = false; } });
-addEventListener("pointermove", e => {
-  if (!from) return;
-  const dx = e.clientX - from[0];
-  if (Math.abs(dx) > 5) { dragged = true; rail.classList.add("dragging"); }
-  rail.scrollLeft = from[1] - dx;
-});
-addEventListener("pointerup", () => { from = null; rail.classList.remove("dragging"); });
-rail.addEventListener("click", e => { if (dragged) { e.preventDefault(); dragged = false; } }, true);
-rail.addEventListener("dragstart", e => e.preventDefault());
+say.addEventListener("click", e => { const b = e.target.closest("[data-step]"); if (b) show(at + +b.dataset.step); });
+show(0);
 
 /* ---------- partners: two identical runs make a seamless loop ---------- */
 const LOGOS = ["bbk", "bibf", "coursera", "export-bahrain", "general-assembly", "hope", "kfh", "localized", "skills-union", "zoho"];
