@@ -1,0 +1,71 @@
+/* About Us: live structure with the new fonts, colours, header, footer and icons. Uses the type scale in inner.css. */
+main section>.wrap{position:relative}
+main h2{font-size:var(--t-h2);line-height:1.15;letter-spacing:-.02em}
+main section p{font-size:var(--t-body);line-height:1.65}
+main section .eyebrow{font-size:var(--t-h3);font-weight:600;color:var(--red);margin-bottom:16px}
+
+.story{position:relative;overflow:hidden;min-height:100vh;display:flex;align-items:stretch;padding:112px 0 96px;background:var(--base)}
+.story video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.story:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,47,102,.55),rgba(32,65,138,.45) 40%,#1C2F66)}
+.story>.wrap{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:space-between}
+.story-txt{max-width:780px}
+.story h1{font-size:var(--t-h1);line-height:1.12;margin-bottom:24px}
+.story .story-txt p:last-child{max-width:680px;font-size:var(--t-lead)}
+.story .eyebrow{color:#fff}
+
+.who{position:relative;padding:40px 0 96px;background:linear-gradient(180deg,#1C2F66,#20418A)}
+.who .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.who h2{margin-bottom:24px}.who p+p{margin-top:16px}
+.decor{width:110%;margin-top:-450px;position:relative;z-index:2}
+
+.plan{position:relative;padding:112px 0;background:linear-gradient(180deg,#20418A 0,#2C54A6 50%,#23428C 100%)}
+.plan{overflow:clip}
+.plan>.aurora{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.plan>.aurora i:nth-child(1){width:46vw;height:40vw;right:-16vw;top:12%;background:#5C9BE8;opacity:.55;animation:a2 21s ease-in-out infinite alternate}
+.plan>.aurora i:nth-child(2){width:48vw;height:38vw;left:-20vw;top:52%;background:#4D8FE0;opacity:.55;animation:a1 17s ease-in-out infinite alternate}
+.plan .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.plan h2{margin-bottom:32px}
+.plan p+p{margin-top:16px}
+.accs{padding-top:40px}
+.accs details{border-bottom:1px solid rgba(255,255,255,.28)}
+.accs summary{display:flex;align-items:center;gap:16px;padding:24px 0;cursor:pointer;list-style:none;font-size:var(--t-h3);font-weight:600}
+.accs summary::-webkit-details-marker{display:none}
+.accs svg{flex:none;width:32px;height:32px;fill:none;stroke:#fff;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.accs summary i{margin-left:auto;flex:none;width:10px;height:10px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg);transition:transform .2s}
+.accs details[open] summary i{transform:rotate(225deg)}
+.accs details>div{padding:0 0 24px 48px}
+
+.priorities{padding:96px 0 48px;background:#fff;color:var(--navy)}
+.priorities h2{max-width:720px;margin-bottom:32px}
+.priorities .lead{max-width:720px;margin:0;text-align:left;font-size:var(--t-lead);color:#3F4A6E}
+
+.docs{padding:24px 0 96px;background:#fff;color:var(--navy)}
+.doc{max-width:680px}
+.doc+.doc{margin-top:64px}
+.doc h3{font-size:var(--t-h3);padding-bottom:20px;margin-bottom:20px;border-bottom:1px solid rgba(27,24,51,.2)}
+.doc p{margin-bottom:24px;color:#3F4A6E}
+.docs .btn{background:var(--royal);color:#fff;border-color:var(--royal)}
+.docs .btn:hover{background:var(--navy);border-color:var(--navy);color:#fff}
+.files{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.docs .file{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:240px}
+.file small{font-weight:400;font-size:.8rem;opacity:.8}
+
+.ce{display:grid;grid-template-columns:1fr 1fr;background:#E6F1FD;color:var(--navy)}
+.ce-txt{padding:96px 48px 96px max(28px,calc((100vw - 1240px)/2))}
+.ce h2{margin-bottom:32px}
+.ce p{color:#3F4A6E}.ce p+p{margin-top:16px}
+.ce .sign{margin-top:32px}.sign b{display:block;font-size:var(--t-h3);color:var(--navy)}
+.ce-photo{background-size:cover;background-position:50% 0}
+
+@media(max-width:1000px){
+  .who .wrap,.plan .wrap,.ce{grid-template-columns:1fr}
+  .decor{width:100%;margin-top:0;max-width:420px;justify-self:center}
+  .accs{padding-top:0}
+  .ce-photo{aspect-ratio:4/5}
+  .ce-txt{padding:64px 24px}
+}
+@media(max-width:720px){
+  .story{min-height:0;padding:92px 0 56px}.story .crumbs{margin-bottom:48px}
+  .who{padding:24px 0 64px}.plan,.priorities{padding-top:64px}.plan{padding-bottom:64px}
+  .docs{padding-bottom:64px}.ce-txt{padding-left:16px;padding-right:16px}
+}

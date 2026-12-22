@@ -1,0 +1,81 @@
+/* Inner page example: the live layout, with the new homepage fonts, colours, header, footer and icons.
+   Loaded after ../direction-2/base.css (tokens, header, footer, buttons). */
+
+/* page header */
+.ph{position:relative;overflow:clip;padding:112px 0 72px;background:linear-gradient(180deg,#20418A 0,#2C54A6 50%,#23428C 100%)}
+.ph>.wrap{position:relative}
+.ph .aurora{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.ph .aurora i:nth-child(1){width:46vw;height:40vw;right:-14vw;top:-10vw;background:#5C9BE8;opacity:.55;animation:a2 21s ease-in-out infinite alternate}
+.ph .aurora i:nth-child(2){width:44vw;height:36vw;left:-18vw;bottom:-14vw;background:#4D8FE0;opacity:.55;animation:a1 17s ease-in-out infinite alternate}
+.crumbs{display:flex;gap:10px;font-size:.88rem;color:#BBD8F8;margin-bottom:40px}
+.crumbs a:hover{text-decoration:underline;text-underline-offset:3px}
+.phgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:64px;align-items:center}
+.ph h1{font-size:clamp(2.3rem,4.6vw,3.8rem);margin-bottom:28px}
+.ph p{font-size:1.05rem;line-height:1.65;color:#E3EEFC}
+.ph p+p{margin-top:16px}
+.markimg{justify-self:end;width:min(100%,460px);aspect-ratio:502/600;clip-path:url(#mark)}
+.markimg img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.counts{list-style:none;display:grid;grid-template-columns:1fr 1fr;margin-top:56px;text-align:center}
+.counts li{padding:4px 24px;border-left:1px solid rgba(255,255,255,.3)}
+.counts b{display:block;font-size:clamp(2.6rem,4vw,3.4rem);line-height:1.1;font-weight:600;letter-spacing:-.04em;color:var(--red)}
+.counts span{display:block;margin:10px auto 0;max-width:210px;font-weight:600;line-height:1.45}
+
+/* our approach: heading, then text underneath */
+.approach{padding:96px 0;background:#fff;color:var(--navy)}
+.approach h2{font-size:1.35rem;text-transform:uppercase;letter-spacing:.04em;color:var(--red);margin-bottom:28px}
+.approach p{font-size:1.2rem;font-weight:500;line-height:1.65;max-width:850px}
+.approach p+p{margin-top:20px}
+
+/* talent pool: open 2x2 list, no cards */
+.pool{padding:96px 0;background:#E6F1FD;color:var(--navy)}
+.pool .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:56px;align-items:start}
+.pool h2{font-size:clamp(2rem,3.4vw,3rem)}
+.intro-txt p{margin-top:32px;font-size:1.08rem;color:#3F4A6E}
+.pool ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:56px 24px}
+.pool li{padding:0 0 4px 24px;border-left:1px solid rgba(27,24,51,.22)}
+.pool li svg{display:block;width:72px;height:72px;margin-bottom:24px;fill:none;stroke:var(--red);stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round}
+.pool li h3{font-size:1.4rem;line-height:1.3;letter-spacing:-.01em}
+
+/* call to action: the gradient used at the bottom of the homepage */
+.cta{position:relative;overflow:clip;padding:120px 0;text-align:center;background:linear-gradient(180deg,#20418A 0,#2C54A6 50%,#1C2F66 100%)}
+.cta .aurora{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.cta .aurora i:nth-child(1){width:46vw;height:36vw;left:-18vw;top:-4vw;background:#5C9BE8;opacity:.6}
+.cta .aurora i:nth-child(2){width:46vw;height:36vw;right:-18vw;top:-2vw;background:#4D8FE0;opacity:.65}
+.cta .wrap{position:relative}
+.cta h2{margin-bottom:32px}
+.cta .btn{padding:16px 32px;font-size:1rem}
+
+@media(max-width:1000px){
+  .phgrid,.pool .wrap{grid-template-columns:1fr;gap:36px}
+  .markimg{justify-self:center;width:min(80%,380px)}
+}
+@media(max-width:720px){
+  .ph{padding:92px 0 56px}.crumbs{margin-bottom:24px}
+  .counts{margin-top:40px}.counts li{padding:4px 12px}
+  .approach,.pool{padding:64px 0}.pool ul{grid-template-columns:1fr;gap:36px}
+  .cta{padding:72px 0}
+}
+
+/* type scale for secondary pages */
+:root{--t-h1:3.5rem;--t-h2:2.5rem;--t-h3:1.2rem;--t-lead:1.125rem;--t-body:1rem}
+.ph h1{font-size:var(--t-h1)}
+.ph p{font-size:var(--t-body)}
+.approach h2,.pool h2,.cta h2{font-size:var(--t-h2);line-height:1.15}
+.approach h2{text-transform:none;letter-spacing:-.02em;color:var(--navy);margin-bottom:24px}
+.approach p,.intro-txt p{font-size:var(--t-lead);font-weight:400;color:#3F4A6E}
+.intro-txt p{margin-top:24px}
+.pool li svg{width:48px;height:48px;margin-bottom:20px;stroke-width:1.3}
+.pool li h3{font-size:var(--t-h3);line-height:1.35;max-width:260px}
+.pool ul{gap:48px 24px}
+
+/* statistics: white figures, text set to the right of the divider */
+.counts{text-align:left}
+.counts li{padding:2px 24px}
+.counts b{font-size:var(--t-h1);color:#fff}
+.counts span{margin:8px 0 0;font-size:var(--t-body);font-weight:400;max-width:230px}
+
+@media(max-width:720px){
+  :root{--t-h1:2.3rem;--t-h2:1.9rem}
+  .counts li{padding:2px 14px}
+  .pool ul{gap:32px}
+}
