@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tamkeen homepage – design preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:flex;align-items:center;font-family:"Itf Huwiya Arabic","Plus Jakarta Sans",sans-serif;color:#fff;background:radial-gradient(60% 55% at 92% 0,rgba(92,155,232,.55),transparent 70%),radial-gradient(55% 55% at 0 100%,rgba(77,143,224,.5),transparent 70%),linear-gradient(180deg,#20418A,#2C54A6 55%,#23428C)}
+main{width:min(960px,100% - 40px);margin:0 auto;padding:56px 0}
+a{color:inherit;text-decoration:none}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem);line-height:1.08;letter-spacing:-.035em}
+.intro{margin-top:16px;color:#DCE8FA;font-size:1.1rem;line-height:1.55}
+.card{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:32px;border-radius:12px;background:#fff;color:#1B1833;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 20px 44px rgba(27,24,51,.3)}
+.card:focus-visible{outline:3px solid #A9D0FF;outline-offset:3px}
+.card p{color:#4A557C;line-height:1.55}
+.go{margin-top:auto;padding:14px 22px;border-radius:8px;background:#20418A;color:#fff;font-weight:700;transition:background .2s}
+.card:hover .go{background:#EF434D}
+.main{margin-top:44px;border-radius:12px 72px 12px 12px;padding:40px}
+.main h2{font-size:clamp(1.6rem,3vw,2.2rem);letter-spacing:-.025em}
+h3.label{margin:44px 0 16px;font-size:1.05rem;font-weight:600}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.two h2{font-size:1.35rem;letter-spacing:-.02em}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}.main{padding:28px;border-radius:12px 48px 12px 12px}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Tamkeen homepage<br>design preview</h1>
+  <p class="intro">Start with the main direction, then compare the alternative designs for two of its sections.</p>
+
+  <a class="card main" href="direction-2/index.html" target="_blank" rel="noopener">
+    <h2>Main direction</h2>
+    <p>The full homepage, from the first screen to the footer.</p>
+    <span class="go">View homepage →</span>
+  </a>
+
+  <h3 class="label">Alternative section designs</h3>
+  <div class="two">
+    <a class="card" href="direction-2/programs-options.html" target="_blank" rel="noopener">
+      <h2>Support Programs</h2>
+      <p>Two options: large program names with changing photos, and three programs that scroll one after another.</p>
+      <span class="go">View options →</span>
+    </a>
+    <a class="card" href="direction-2/resources-options.html" target="_blank" rel="noopener">
+      <h2>News and events</h2>
+      <p>One option: upcoming events in a single line, with news cards underneath.</p>
+      <span class="go">View option →</span>
+    </a>
+  </div>
+</main>
+</body>
+</html>
