@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="base.css?v=1">
-<link rel="stylesheet" href="d2.css?v=25">
+<link rel="stylesheet" href="d2.css?v=40">
 </head>
 <body>
 <div class="progress" id="progress" aria-hidden="true"></div>
@@ -28,17 +28,36 @@
     <h1 class="sr">Driving Growth</h1>
     <span class="side l" aria-hidden="true">Driving</span><span class="side r" aria-hidden="true">Growth</span>
     <div class="media"><img src="../assets/img/297A4941-copy.jpg" alt="A young Bahraini professional working on a tablet"></div>
-    <div class="over"><p>We enable growth and prosperity for Bahrain, making the private sector the engine of the economy and Bahraini talent the first choice.</p><a class="btn" href="#">About Tamkeen →</a></div>
+    <div class="over"><p>Empowering enterprises to support a productive and sustainable economy, fueled by skilled and competitive Bahraini talent.</p><a class="cue" href="#latest" aria-label="Scroll to the next section"><span>Scroll</span><svg viewBox="0 0 16 56" aria-hidden="true"><path d="M8 1v52M2 47l6 7 6-7"/></svg></a></div>
   </div>
 </section>
 
-<!-- QUIZ (gradient): the question, then a row of answer cards -->
-<section class="quiz band" id="quiz">
-  <div class="aurora" aria-hidden="true"><i></i><i></i></div>
+<!-- LATEST: cards the client fills in, one on screen at a time -->
+<section class="latest" id="latest" data-tone="light">
+  <h2 class="sr">Latest from Tamkeen</h2>
+  <div class="car" id="slides" aria-roledescription="carousel" aria-label="Latest initiatives and announcements">
+    <button class="arr prev" data-step="-1" aria-label="Previous">←</button>
+    <div class="win"><div class="bnrail"></div></div>
+    <button class="arr next" data-step="1" aria-label="Next">→</button>
+    <div class="dots"></div>
+  </div>
+</section>
+
+<!-- PROGRAMS and FINDER share one gradient -->
+<div class="band flow">
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<section class="prog" id="programs">
+  <div class="wrap">
+    <h2 class="split">Support Programs</h2>
+    <div class="ptall" id="acc"></div>
+  </div>
+</section>
+
+<section class="quiz" id="quiz">
   <div class="wrap" id="finder">
     <div class="steps" id="steps" aria-hidden="true"></div>
     <div class="qhead">
-      <h2 id="q" aria-live="polite">What would you like to do?</h2>
+      <h2 id="q" aria-live="polite">Which describes you best?</h2>
       <button class="back" id="back" hidden>← Back</button>
     </div>
     <div class="answers" id="answers"></div>
@@ -47,44 +66,42 @@
   </div>
 </section>
 
-<!-- PROGRAMS (white): one open, two folded -->
-<section class="prog" id="programs" data-tone="light">
-  <div class="wrap">
-    <h2 class="split">Support programs</h2>
-    <div class="acc" id="acc"></div>
-  </div>
-</section>
+</div>
 
-<!-- IMPACT (gradient): four numbers in one row, one screen -->
-<section class="impact band" id="impact">
-  <div class="aurora" aria-hidden="true"><i></i><i></i></div>
+<!-- IMPACT: mixed cards, big numbers -->
+<section class="impact" id="impact" data-tone="light">
   <div class="wrap">
-    <h2 class="split">Our impact</h2>
-    <div class="proofs">
-      <div class="proof rv"><b><span data-to="300">300</span>K+</b><p>Opportunities created for Bahrainis</p></div>
-      <div class="proof rv"><b><span data-to="233">233</span>K+</b><p>Individuals supported</p></div>
-      <div class="proof rv"><b><span data-to="92">92</span>K+</b><p>Enterprises supported</p></div>
-      <div class="proof rv"><b><small>BHD</small><span data-to="2.6">2.6</span>bn</b><p>Invested since our foundation</p></div>
+    <h2 class="split">Our Impact</h2>
+    <div class="trio">
+      <div class="im im-ind rv">
+        <img src="img/impact-grad.jpg" alt="">
+        <b><span data-to="233">233</span>K+</b><p>Individuals supported</p>
+      </div>
+      <div class="im im-opp rv">
+        <div class="field" id="field" aria-hidden="true"></div>
+        <b><span data-to="300">300</span>K+</b><p>Opportunities created for Bahrainis</p>
+      </div>
+      <div class="im-col">
+        <div class="im im-ent rv"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V5a1 1 0 011-1h8a1 1 0 011 1v16M15 10h3a1 1 0 011 1v10M8 8h1M11 8h1M8 12h1M11 12h1M8 16h1M11 16h1"/></svg><b><span data-to="92">92</span>K+</b><p>Enterprises supported</p></div>
+        <div class="im im-bhd rv"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M6 17v-4M11 17v-7M16 17V7M4 9l6-4 4 2 6-4M16 3h4v4"/></svg><b><em>BHD</em><span data-to="2.6">2.6</span>bn</b><p>Invested since our foundation</p></div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- SUCCESS STORIES (light blue): photo, quote, who it is -->
+<!-- SUCCESS STORIES (light blue): photo and video cards that move on their own -->
 <section class="stories" id="stories" data-tone="light">
-  <div class="wrap">
-    <div class="row-head">
-      <h2 class="split">Success stories</h2>
-    </div>
-    <div class="say" id="say" aria-roledescription="carousel" aria-label="Success stories"></div>
-    <div class="more-stories"><a class="btn ghost" href="https://tamkeen.bh/en/success-stories/" target="_blank" rel="noopener">Explore all stories →</a></div>
-  </div>
+  <div class="wrap shead"><h2 class="split">Success stories</h2>
+    <div class="sarr"><button data-reel="-1" aria-label="Previous stories">←</button><button data-reel="1" aria-label="Next stories">→</button></div></div>
+  <div class="reel" aria-label="Success stories"><div class="strip" id="reel"></div></div>
+  <div class="wrap"><a class="btn" href="https://tamkeen.bh/en/success-stories/" target="_blank" rel="noopener">Explore all →</a></div>
 </section>
 
 <!-- PARTNERS: moving strip -->
-<section class="partners" id="partners" data-tone="light">
+<section class="partners" id="partners">
   <div class="wrap">
-    <h2 class="split">Trusted by partners in Bahrain and beyond</h2>
-    <p class="lead rv">Banks, training providers and technology companies work with us to open more opportunities.</p>
+    <h2 class="split">Our partners</h2>
+    <p class="lead rv">At Tamkeen, we collaborate with public and private sector partners to deliver impactful initiatives that drive economic growth and human capital development in the Kingdom.</p>
   </div>
   <div class="marquee"><div class="track" id="logos"></div></div>
 </section>
@@ -92,26 +109,20 @@
 <!-- NEWS (plain list) | EVENTS (navy widget) -->
 <section class="news" id="news" data-tone="light">
   <div class="wrap">
-    <h2 class="split">Resources</h2>
-    <div class="split2">
-      <div class="feed">
-        <div class="list">
-        <a class="rv" href="#"><img class="sq" src="img/news-team.jpg" alt=""><div><h3>New program helps Bahraini enterprises adopt digital tools and AI</h3><time>2 December 2026</time></div></a>
-        <a class="rv" href="#"><img class="sq" src="../assets/img/FOTC3121-copy.jpg" alt=""><div><h3>Agreement signed to expand training for Bahraini jobseekers</h3><time>24 November 2026</time></div></a>
-        <a class="rv" href="#"><img class="sq" src="../assets/img/Nuof-Al-Huseini-Naseem-International-School-729x487.jpg" alt=""><div><h3>More than one thousand Bahrainis complete specialised training</h3><time>18 November 2026</time></div></a>
-        </div>
-        <a class="btn ghost" href="#">All news →</a>
-      </div>
-      <div class="widget">
-        <h3>Upcoming events</h3>
-        <div class="list">
-        <a class="rv" href="#"><span class="sq date"><b>15</b>Dec</span><div><h3>Virtual Introductory Session – Arabic</h3><time>10:00 · Online</time></div></a>
-        <a class="rv" href="#"><span class="sq date"><b>22</b>Dec</span><div><h3>Virtual Introductory Session – English</h3><time>10:00 · Online</time></div></a>
-        <a class="rv" href="#"><span class="sq date"><b>05</b>Jan</span><div><h3>Virtual Introductory Session – Arabic</h3><time>10:00 · Online</time></div></a>
-        </div>
-        <a class="all-ev" href="#">All events →</a>
-      </div>
+    <div class="shead"><h2 class="split">What’s new at Tamkeen</h2>
+      <div class="sarr"><button data-feed="-1" aria-label="Previous">←</button><button data-feed="1" aria-label="Next">→</button></div></div>
+    <div class="filters" role="group" aria-label="Show only"><button data-f="news" aria-pressed="false">News</button><button data-f="event" aria-pressed="false">Events</button></div>
+    <div class="feedrow">
+      <a class="fc fc-n" data-kind="news" href="#"><img src="img/news-team.jpg" alt=""><span class="meta"><small>News</small><time>2 Dec 2026</time></span><b>New program helps Bahraini enterprises adopt digital tools and AI</b></a>
+      <a class="fc fc-e" data-kind="event" href="#"><small>Event</small><span><em>15</em>Dec</span><b>Virtual Introductory Session – Arabic</b><time>10:00 - Online</time></a>
+      <a class="fc fc-e" data-kind="event" href="#"><small>Event</small><span><em>05</em>Jan</span><b>Virtual Introductory Session – English</b><time>10:00 - Online</time></a>
+      <a class="fc fc-n" data-kind="news" href="#"><img src="img/news-gateway.jpg" alt=""><span class="meta"><small>News</small><time>2 Dec 2026</time></span><b>On the sidelines of Gateway Gulf 2026: Tamkeen signs MoU ...</b></a>
+      <a class="fc fc-n" data-kind="news" href="#"><img src="../assets/img/FOTC3121-copy.jpg" alt=""><span class="meta"><small>News</small><time>24 Nov 2026</time></span><b>Agreement signed to expand training for Bahraini jobseekers</b></a>
+      <a class="fc fc-e" data-kind="event" href="#"><small>Event</small><span><em>12</em>Jan</span><b>Virtual Introductory Session – Arabic</b><time>10:00 - Online</time></a>
+      <a class="fc fc-e" data-kind="event" href="#"><small>Event</small><span><em>19</em>Jan</span><b>Virtual Introductory Session – English</b><time>10:00 - Online</time></a>
+      <a class="fc fc-n" data-kind="news" href="#"><img src="../assets/img/Nuof-Al-Huseini-Naseem-International-School-729x487.jpg" alt=""><span class="meta"><small>News</small><time>18 Nov 2026</time></span><b>More than one thousand Bahrainis complete specialised training</b></a>
     </div>
+    <div class="fbtns"><a class="btn" data-for="news" href="#">All news →</a><a class="btn" data-for="event" href="#">All events →</a></div>
   </div>
 </section>
 
@@ -121,27 +132,27 @@
   <section class="hub" id="contact">
     <div class="wrap">
       <div class="row-head"><h2 class="split">Get in touch</h2></div>
-      <div class="duo">
-        <div class="addr">
-          <div class="big-card rv">
-            <div><h3>Seef Mall</h3><p>Service Center · Next to Gate 10</p><p class="hrs">Service hours: Sunday to Thursday, 08:00–15:30</p></div>
-            <a href="#">Directions →</a>
-          </div>
-          <div class="big-card rv">
-            <div><h3>Bahrain Chamber Building</h3><p>Service Center</p><p class="hrs">Service hours: Sunday to Thursday, 08:00–15:30</p></div>
-            <a href="#">Directions →</a>
-          </div>
+      <div class="findus">
+        <iframe id="map" title="Map of Tamkeen service centres" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Seef+Mall,+Manama,+Bahrain&z=15&hl=en&output=embed"></iframe>
+        <div class="spots">
+          <button class="place on" data-map="https://www.google.com/maps?q=Seef+Mall,+Manama,+Bahrain&z=15&hl=en&output=embed" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.500a7 7 0 0114 0C19 14.800 12 21 12 21zM12 12a2.500 2.500 0 100-5 2.500 2.500 0 000 5z"/></svg><b>Seef Mall</b>
+            <span>Service Center · Next to Gate 10</span><small>Service hours: Sunday to Thursday, 08:00–15:30</small>
+            <u>Show on map →</u>
+          </button>
+          <button class="place" data-map="https://www.google.com/maps?q=Bahrain+Chamber,+Sanabis,+Bahrain&z=15&hl=en&output=embed" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.500a7 7 0 0114 0C19 14.800 12 21 12 21zM12 12a2.500 2.500 0 100-5 2.500 2.500 0 000 5z"/></svg><b>Bahrain Chamber Building</b>
+            <span>Service Center</span><small>Service hours: Sunday to Thursday, 08:00–15:30</small>
+            <u>Show on map →</u>
+          </button>
+          <a class="contact" href="#">Contact Us<i aria-hidden="true">→</i></a>
         </div>
-        <a class="big-card reach rv" href="#">
-          <h3>Contact us</h3>
-          <p>Ask a question, make a complaint or suggestion and more.</p>
-          <span class="go">→</span>
-        </a>
       </div>
     </div>
   </section>
+</div>
 
-  <section class="explore" id="explore">
+  <section class="explore" id="explore" data-tone="light">
     <div class="wrap">
       <h2 class="split">Explore more</h2>
       <div class="tiles">
@@ -160,7 +171,6 @@
       </div>
     </div>
   </section>
-</div>
 </main>
 
 <footer class="ft">
@@ -200,6 +210,6 @@
 </dialog>
 
 <script src="finder-data.js"></script>
-<script src="d2.js?v=15"></script>
+<script src="d2.js?v=24"></script>
 </body>
 </html>

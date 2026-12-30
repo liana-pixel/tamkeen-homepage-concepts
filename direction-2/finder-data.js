@@ -22,43 +22,39 @@ const P={
 const PL={ind:"Individual Support Programs",tal:"Talent Empowerment Programs",ent:"Enterprise Growth Programs"};
 const R=(top,also,why,note)=>({r:1,top,also:also||[],why,note});
 
-const HIRE={q:"Who would you like to support?",h:"Pick the closest one.",o:[
- {l:"First-time jobseekers",s:"No prior work experience",x:R(["furas","nep"],["appr"],"You're hiring people starting their careers")},
- {l:"Apprentices",s:"Train them on the job",x:R(["appr"],["nep","furas"],"You want to grow skills inside your company")},
- {l:"An experienced manager",s:"4+ years' experience",x:R(["qiyada"],["nep"],"You're hiring into a managerial role","Qiyada is for small & medium enterprises")},
- {l:"Doctors",s:"Private hospitals & clinics",x:R(["resident","nep"],["fellow"],"You run a private hospital or clinic")},
- {l:"My current employees",s:"Train or reward them",x:{q:"How would you like to support them?",h:"",o:[
-   {l:"Train and upskill",s:"Courses & certificates",x:R(["tamakkan","ai"],["exec"],"You want to upskill your team","Enterprises get 50% support via Tamakkan")},
+const HIRE={q:"How would you like to support your team?",o:[
+ {l:"Hire first-time jobseekers",s:"No prior work experience",x:R(["furas","nep"],["appr"],"You're hiring people starting their careers")},
+ {l:"Train apprentices",s:"Learning on the job",x:R(["appr"],["nep","furas"],"You want to grow skills inside your company")},
+ {l:"Hire a manager",s:"4+ years' experience",x:R(["qiyada"],["nep"],"You're hiring into a managerial role")},
+ {l:"Hire doctors",s:"Private hospitals and clinics",x:R(["resident","nep"],["fellow"],"You run a private hospital or clinic")},
+ {l:"Develop current staff",s:"Train or reward them",x:{q:"What do you have in mind?",o:[
+   {l:"Train and upskill",s:"Courses and certificates",x:R(["tamakkan","ai"],["exec"],"You want to upskill your team")},
    {l:"Reward with a pay rise",s:"Improve retention",x:R(["wage"],["tamakkan"],"You want to keep and grow your people")}]}}
 ]};
 
-const TREE={q:"What would you like to do?",h:"Type it in your own words or pick one below.",root:1,o:[
- {l:"Find a job",s:"Start or restart my career",ic:"1",x:{q:"Where are you right now?",h:"",o:[
-   {l:"Finishing high school",s:"Thinking about what to study",x:R(["nurseBach","appr"],["tamakkan"],"You're about to start your career","Apprenticeship is applied for together with an employer")},
-   {l:"Looking for a job",s:"Registered jobseeker or graduate",x:{q:"What would help you most?",h:"",o:[
-     {l:"A recognised certificate",s:"Get job-ready skills",x:R(["tamakkan","ai"],["freelance"],"Jobseekers get 100% of training covered")},
-     {l:"A first job with training",s:"Learn while you earn",x:R(["appr","furas","nep"],[],"Employers get support to hire you","These are applied for by your future employer — mention them in interviews")},
-     {l:"Working for myself",s:"Freelance",x:R(["freelance"],["tamakkan","digTools"],"You want to freelance")}]}},
-   {l:"I'm a nurse or doctor",s:"Looking for work in healthcare",x:R(["nurseSpec","fellow"],["nep"],"Healthcare specialisations are in high demand")}]}},
- {l:"Learn & grow",s:"New skills, next career step",ic:"2",x:{q:"Which area are you interested in?",h:"",o:[
-   {l:"Healthcare",s:"Nurses, doctors, dentists",x:{q:"You are a…",h:"",o:[
-     {l:"Nurse",s:"NHRA licensed",x:R(["nurseSpec"],["tamakkan"],"You're a licensed nurse")},
-     {l:"Doctor or dentist",s:"",x:R(["fellow","resident"],["tamakkan"],"You're a doctor or dentist","Resident Doctor Program is applied for by your private hospital")}]}},
-   {l:"AI & technology",s:"",x:R(["ai","tamakkan"],["appr"],"You want tech skills")},
-   {l:"Leadership & management",s:"",x:{q:"How much experience do you have?",h:"",o:[
-     {l:"7+ years, 3 of them leading people",s:"Senior or executive role",x:R(["exec","ai"],["tamakkan"],"You're an experienced leader","AI Training includes an AI for Executives track")},
-     {l:"Less than that",s:"",x:R(["tamakkan"],["ai"],"Leadership courses are covered by Tamakkan")}]}},
-   {l:"Another profession or trade",s:"",x:R(["tamakkan"],["ai","appr"],"Tamakkan covers recognised training in most fields")}]}},
- {l:"Start a business",s:"Idea, startup or freelance",ic:"3",x:{q:"Where are you with your business?",h:"",o:[
-   {l:"I have a tech idea or prototype",s:"Startup under 3 years",x:R(["riyada"],["tamakkan"],"You're building a tech startup")},
-   {l:"I want to freelance",s:"Virtual CR (Sijili)",x:R(["freelance"],["digTools","tamakkan"],"You want to work for yourself")},
-   {l:"I've just registered my business",s:"I have a CR",x:R(["fin","digTools","isteshara"],["sme","tamakkan"],"You're a new registered business")}]}},
- {l:"Grow my business",s:"Funding, digital, advice",ic:"4",x:{q:"What does your business need most?",h:"",o:[
-   {l:"Funding",s:"Loans & financing",x:R(["sme","fin"],[],"You need financing to grow")},
-   {l:"Digital tools & AI",s:"Software, automation",x:R(["digAI","digTools"],["ai"],"You want to digitise your business")},
-   {l:"Expert advice",s:"Consultants",x:R(["isteshara"],["digAI"],"You need tailored expert support")},
-   {l:"Scale a tech startup",s:"Under 3 years old",x:R(["riyada"],["sme","fin"],"You're scaling a young tech company")},
-   {l:"A stronger team",s:"Hire or upskill people",x:HIRE}]}},
- {l:"Hire & develop my team",s:"Wage support, training",ic:"5",x:HIRE}
+const TREE={q:"Which describes you best?",root:1,o:[
+ {l:"Individual",s:"I want a job, new skills or to freelance",x:{q:"What are you looking for?",o:[
+   {l:"A job",s:"Start or restart my career",x:{q:"Where are you right now?",o:[
+     {l:"Finishing high school",s:"Choosing what to study",x:R(["nurseBach","appr"],["tamakkan"],"You're about to start your career")},
+     {l:"Looking for a job",s:"Jobseeker or graduate",x:R(["appr","furas","nep"],["tamakkan"],"Employers get support to hire you")},
+     {l:"Nurse or doctor",s:"Looking for healthcare work",x:R(["nurseSpec","fellow"],["nep"],"Healthcare specialisations are in high demand")}]}},
+   {l:"New skills",s:"Training and next career step",x:{q:"Which area interests you?",o:[
+     {l:"Healthcare",s:"Nurses, doctors, dentists",x:{q:"You are a…",o:[
+       {l:"Nurse",s:"NHRA licensed",x:R(["nurseSpec"],["tamakkan"],"You're a licensed nurse")},
+       {l:"Doctor or dentist",s:"",x:R(["fellow","resident"],["tamakkan"],"You're a doctor or dentist")}]}},
+     {l:"AI and technology",s:"",x:R(["ai","tamakkan"],["appr"],"You want tech skills")},
+     {l:"Leadership",s:"",x:{q:"How much experience do you have?",o:[
+       {l:"7+ years",s:"At least 3 leading people",x:R(["exec","ai"],["tamakkan"],"You're an experienced leader")},
+       {l:"Less than that",s:"",x:R(["tamakkan"],["ai"],"Leadership courses are covered by Tamakkan")}]}},
+     {l:"Another profession",s:"Or a trade",x:R(["tamakkan"],["ai","appr"],"Tamakkan covers recognised training in most fields")}]}},
+   {l:"To freelance",s:"Work for myself",x:R(["freelance"],["tamakkan","digTools"],"You want to freelance")}]}},
+ {l:"Employer",s:"I want to hire and develop Bahrainis",x:HIRE},
+ {l:"Entrepreneur",s:"I'm starting or growing a business",x:{q:"Where is your business today?",o:[
+   {l:"A tech idea or startup",s:"Under 3 years old",x:R(["riyada"],["tamakkan"],"You're building a tech startup")},
+   {l:"Newly registered",s:"I have a CR",x:R(["fin","digTools","isteshara"],["sme","tamakkan"],"You're a new registered business")},
+   {l:"Ready to grow",s:"An established business",x:{q:"What does your business need most?",o:[
+     {l:"Funding",s:"Loans and financing",x:R(["sme","fin"],[],"You need financing to grow")},
+     {l:"Digital tools and AI",s:"Software and automation",x:R(["digAI","digTools"],["ai"],"You want to digitise your business")},
+     {l:"Expert advice",s:"Consultants",x:R(["isteshara"],["digAI"],"You need tailored expert support")},
+     {l:"A stronger team",s:"Hire or upskill people",x:HIRE}]}}]}}
 ]};
-

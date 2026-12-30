@@ -20,24 +20,23 @@ function result(n) {
     <p class="res-d">${p.d}</p>
     <div class="res-act"><a class="btn" href="${url(id)}" target="_blank" rel="noopener">View program →</a><p>Not sure this is right? <a href="#contact">Talk to a Tamkeen advisor</a>.</p></div>${more(n)}</article>`;
 }
-/* one line icon per first answer, in the order of TREE.o */
+/* one line icon per persona, in the order of TREE.o */
 const ICONS = [
-  "M4 8h16v11H4zM9 8V5h6v3M4 13h16",
-  "M2 9l10-5 10 5-10 5zM6 11.5V17c3 2.5 9 2.5 12 0v-5.500M22 9v6",
-  "M12 21v-8M12 13C12 8 9 6 4 6c0 5 3 7 8 7zM12 11c0-5 3-7 8-7 0 5-3 7-8 7z",
-  "M4 20h16M6 20v-6M11 20V10M16 20v-9M4 10l6-6 4 3 6-4",
-  "M9 11a3.500 3.500 0 100-7 3.500 3.500 0 000 7zM2 20c0-8 14-8 14 0M16 4.500a3.500 3.500 0 010 6.500M18 14.500c2.500.8 4 2.800 4 5.500"
+  "M12 11a4 4 0 100-8 4 4 0 000 8zM4 21c0-9 16-9 16 0",
+  "M4 8h16v12H4zM9 8V4h6v4M4 13h16",
+  "M12 21v-8M12 13C12 8 9 6 4 6c0 5 3 7 8 7zM12 11c0-5 3-7 8-7 0 5-3 7-8 7z"
 ];
 const depth = n => n.r ? 0 : 1 + Math.max(...n.o.map(o => depth(o.x)));
 function render() {
   const n = nodeAt(path), done = !!n.r, first = !path.length;
-  $("#q").textContent = done ? (others(n).length ? "Your best match" : "This program fits you") : n.q;
+  $("#q").textContent = done ? "Your best match" : n.q;
   $("#steps").innerHTML = Array.from({ length: path.length + depth(n) }, (_, i) => `<i class="${i < path.length ? "on" : ""}"></i>`).join("");
   $("#finder").classList.toggle("done", done);
   $("#back").hidden = first;
   $("#back").textContent = done ? "↺ Start over" : "← Back";
   answers.hidden = done;
-  answers.innerHTML = done ? "" : n.o.map((o, i) => `<button style="animation-delay:${i * 40}ms" data-opt="${i}">${first ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[i]}"/></svg>` : `<i aria-hidden="true">0${i + 1}</i>`}<span>${o.l}</span></button>`).join("");
+  answers.classList.toggle("first", first);
+  answers.innerHTML = done ? "" : n.o.map((o, i) => `<button style="animation-delay:${i * 40}ms" data-opt="${i}">${first ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[i]}"/></svg>` : ""}<span><b>${o.l}</b>${o.s ? `<small>${o.s}</small>` : ""}</span><i aria-hidden="true">→</i></button>`).join("");
   $("#allmore").hidden = done;
   results.innerHTML = done ? result(n) : "";
 }
@@ -50,24 +49,14 @@ $("#finder").addEventListener("click", e => {
 });
 render();
 
-/* ---------- programs: click a folded card to open it ---------- */
+/* ---------- programs: three tall photo cards, each opens its own list ---------- */
 const CARDS = [
-  ["ind", "Individual Support", "Individual Support Programs", "Training, certificates and fellowships to move your own career forward.", "../assets/img/pdf30_0.jpg"],
-  ["tal", "Talent Empowerment", "Talent Empowerment Programs", "Jobs, apprenticeships and wage support that bring Bahrainis into work.", "img/talent.jpg"],
-  ["ent", "Enterprise Growth", "Enterprise Growth Programs", "Funding, digital tools and advice to help your business grow.", "../assets/img/Business-Growth-copy_-copy-1.jpg"]
+  ["ind", "Individual Support Programs", "Explore programs that enable individuals to develop their skills, gain practical experience, and pursue career paths.", "../assets/img/pdf30_0.jpg"],
+  ["tal", "Talent Empowerment Programs", "Discover programs that strengthen Bahraini talent through career progression, employment, and professional advancement.", "img/talent.jpg"],
+  ["ent", "Enterprise Growth Programs", "Access tailored support programs to help enterprises enhance their capabilities, embrace innovation, accelerate digital transformation, and drive sustainable growth.", "../assets/img/Business-Growth-copy_-copy-1.jpg"]
 ];
-$("#acc").innerHTML = CARDS.map(([k, tab, title, text, img], i) => {
-  const count = Object.values(P).filter(p => p.pl === k).length;
-  return `<article class="pc${i ? "" : " on"}"><button class="pc-tab" aria-expanded="${!i}" aria-label="Show ${title}"><b>0${i + 1}</b><span>${tab}</span></button><div class="pc-body"><div class="pc-text"><h3>${title}</h3><p>${text}</p><a class="btn ghost" href="#">${count} programs →</a></div><img src="${img}" alt=""></div></article>`;
-}).join("");
-$("#acc").addEventListener("click", e => {
-  const b = e.target.closest(".pc-tab"); if (!b) return;
-  $$(".pc").forEach(c => {
-    const on = c.contains(b);
-    c.classList.toggle("on", on);
-    c.querySelector(".pc-tab").setAttribute("aria-expanded", on);
-  });
-});
+$("#acc").innerHTML = CARDS.map(([k, title, text, img]) => `<button class="pt pt-${k}" data-all="${k}" aria-haspopup="dialog">
+  <span class="pt-ph"><img src="${img}" alt=""></span><b>${title}</b><span class="pt-x">${text}</span><i aria-hidden="true">View programs →</i></button>`).join("");
 
 /* ---------- all programs ---------- */
 const box = $("#allbox"); let tab = "all";
@@ -75,60 +64,109 @@ function fillAll() {
   $("#tabs").innerHTML = [["all", "All"], ...Object.entries(PL)].map(([k, v]) => `<button class="${tab === k ? "on" : ""}" data-tab="${k}">${v}</button>`).join("");
   $("#grid").innerHTML = Object.keys(P).filter(id => tab === "all" || P[id].pl === tab).map(id => `<a href="${url(id)}" target="_blank" rel="noopener">${short(id)}<span>→</span></a>`).join("");
 }
-$$("[data-all]").forEach(b => b.addEventListener("click", () => { fillAll(); box.showModal(); }));
+$$("[data-all]").forEach(b => b.addEventListener("click", () => { tab = b.dataset.all || "all"; fillAll(); box.showModal(); }));
 box.addEventListener("click", e => {
   if (e.target === box || e.target.closest("[data-close]")) box.close();
   const t = e.target.closest("[data-tab]"); if (t) { tab = t.dataset.tab; fillAll(); }
 });
 
-/* ---------- case studies: one per view ---------- */
-/* facts summarised from the stories published on tamkeen.bh/en/success-stories */
-const CASES = [
-  { who: "Malak Faisal", role: "Data Analyst, BNET", tag: "Individual Support", img: "Malak-Faisal-BNET-729x486.jpg", page: "bnet-ga-alumni",
-    text: "Malak Faisal joined a General Assembly training program and moved into a data analyst position at BNET immediately after graduating.",
-    result: "Data analyst at BNET straight after graduation" },
-  { who: "Kawthar Alsaffar", role: "Founder, Mint Mail Box", tag: "Enterprise Growth", img: "Kawthar-Alsaffar-729x513.jpg", page: "founder-of-mint-mail-box",
-    text: "Kawthar Alsaffar turned a personal experience into Mint Mail Box, with training and mentorship from the Mashroo3i program.",
-    result: "Mint Mail Box, launched as a business" },
-  { who: "Isa Almannai", role: "Cyber Security Specialist, BEYON Cyber", tag: "Talent Empowerment", img: "Isa-Al-Mannai-729x491.jpg", page: "sans-alumni",
-    text: "After a computer science degree, Isa Almannai joined SANS cyber security training in 2020 and moved into a specialist role at BEYON Cyber.",
-    result: "Cyber security specialist at BEYON Cyber" },
-  { who: "Nezar Al-Saie", role: "Founder, Kalaam Telecom", tag: "Enterprise Growth", img: "Nezar-Al-Saie-729x474.jpg", page: "kalaam-telecom",
-    text: "Kalaam Telecom grew its regional business with Bahraini employees who built their skills through Tamkeen's training and employment programs.",
-    result: "6 branches, 5,000+ companies served, 4 acquisitions in 5 years" },
-  { who: "Hamza AlGhatam", role: "CEO, FACEKI", tag: "Enterprise Growth", img: "FACEKI-Hamza-AlGhatam-729x486.jpg", page: "ceo-of-faceki",
-    text: "FACEKI is an AI-powered identity verification platform. Tamkeen was its launch customer and supported its early growth.",
-    result: "1,000+ clients across 98 countries" }
+/* ---------- success stories: the row moves on by one screenful at a time ---------- */
+/* names, roles and pages from tamkeen.bh/en/success-stories; video flags and the first four photos follow the mockup */
+const PEOPLE = [
+  ["Individuals", "Malak Faisal", "Data Analyst, BNET", "img/story-malak.jpg", "bnet-ga-alumni", 1, "50% 20%"],
+  ["Enterprises", "Kawthar Alsaffar", "Founder, Mint Mail Box", "img/story-kawthar.jpg", "founder-of-mint-mail-box", 0, "50% 20%"],
+  ["Individuals", "Isa Almannai", "Cyber Security Specialist, BEYON Cyber", "img/story-isa.jpg", "sans-alumni", 0, "50% 35%"],
+  ["Enterprises", "Nezar Al-Saie", "Founder, Kalaam Telecom", "img/story-nezar.jpg", "kalaam-telecom", 1, "50% 20%"],
+  ["Enterprises", "Hamza AlGhatam", "CEO, FACEKI", "../assets/img/FACEKI-Hamza-AlGhatam-729x486.jpg", "ceo-of-faceki", 1, "50% 30%"],
+  ["Individuals", "Heba Mahdi", "Sports helmet designer, Racing Force Group", "../assets/img/Hiba-Mahdi-729x513.jpg", "", 0, "50% 20%"],
+  ["Individuals", "Sara Khalaf", "Information Security Officer, Khaleeji Bank", "../assets/img/Sarah-Khalaf-729x489.jpg", "", 0, "50% 20%"]
 ];
-/* dummy quotes until the client sends real ones */
-const QUOTES = [
-  "The training gave me the skills and the confidence to step straight into a data role.",
-  "I had an idea from my own experience. The mentoring helped me turn it into a business.",
-  "The cyber security training opened the door to the specialist job I wanted.",
-  "Building our team's skills has been part of how we grew across the region.",
-  "Early support let us launch our product and take it to clients abroad."
+const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.500v11l9-5.500z"/></svg>';
+const cards = copy => PEOPLE.map(([kind, who, role, img, page, video, pos]) => `<a class="who${video ? " v" : ""}" href="https://tamkeen.bh/en/success-stories/${page ? page + "/" : ""}" target="_blank" rel="noopener"${copy ? ' aria-hidden="true" tabindex="-1"' : ""}>
+  <span class="ph"><img src="${img}" alt="" style="object-position:${pos}"><small>${kind}</small>${video ? `<em>${PLAY}</em>` : ""}<s aria-hidden="true">↗</s></span>
+  <b>${who}</b><i>${role}</i></a>`).join("");
+const strip = $("#reel"), reel = strip.parentElement, total = PEOPLE.length;
+strip.innerHTML = cards(true) + cards(false) + cards(true);
+const whos = [...strip.children];
+let first = total;
+function place(animate) {
+  if (reduce) return;
+  strip.style.transition = animate ? "" : "none";
+  strip.style.transform = `translateX(${whos[0].offsetLeft - whos[first].offsetLeft}px)`;
+}
+function nextPack() {
+  const room = strip.parentElement.clientWidth - 2 * parseFloat(getComputedStyle(strip).paddingLeft);
+  let n = first + 1;
+  while (n + 1 < whos.length && whos[n].offsetLeft + whos[n].offsetWidth - whos[first].offsetLeft <= room) n++;
+  first = n; place(true);
+}
+function prevPack() {
+  if (first <= total) { first += total; place(false); strip.offsetWidth; }
+  const room = strip.parentElement.clientWidth - 2 * parseFloat(getComputedStyle(strip).paddingLeft);
+  let n = first - 1;
+  while (n > 0 && whos[first].offsetLeft - whos[n - 1].offsetLeft <= room) n--;
+  first = n; place(true);
+}
+$$("[data-reel]").forEach(b => b.addEventListener("click", () => {
+  const dir = +b.dataset.reel;
+  if (reduce) return reel.scrollBy({ left: dir * reel.clientWidth * .8 });
+  dir > 0 ? nextPack() : prevPack();
+}));
+/* once a pack lands in the last copy, jump back to the same cards in the middle one */
+strip.addEventListener("transitionend", e => { if (e.target === strip && first >= 2 * total) { first -= total; place(false); } });
+setInterval(() => { if (!reduce && !document.hidden && !reel.closest("section").matches(":hover, :focus-within")) nextPack(); }, 4500);
+addEventListener("resize", () => place(false));
+reel.addEventListener("focusin", e => { reel.scrollLeft = 0; const i = whos.indexOf(e.target.closest(".who")); if (i >= 0) { first = i; place(true); } });
+place(false);
+
+/* ---------- latest: cards that take turns ---------- */
+/* tag, title, text, image, image focus, program: the client fills these in */
+const NEWS = [
+  ["Announcement", "AI Training Program Initiative", "AI Generalist, AI Specialist and AI for Executives tracks for Bahraini professionals are now open.", "img/banner-man.jpg", "50% 40%", "ai"],
+  ["Now open", "Apprenticeship Program", "30% study, 70% on-the-job training in trades, IT and cybersecurity.", "img/banner-man.jpg", "50% 40%", "appr"],
+  ["New initiative", "Freelancers Support Initiative", "A pathway to a virtual CR (Sijili) for jobseekers who want to freelance.", "img/banner-man.jpg", "50% 40%", "freelance"]
 ];
-const say = $("#say");
-const story = c => `https://tamkeen.bh/en/success-stories/${c.page}/`;
-say.innerHTML = `<div class="shots">${CASES.map(c => `<img src="../assets/img/${c.img}" alt="${c.who}">`).join("")}</div>
-  <div class="said">
-    <div class="quotes">${CASES.map((c, i) => `<figure><blockquote>“${QUOTES[i]}”</blockquote><figcaption><b>${c.who}</b><span>${c.role}</span></figcaption><a class="btn" href="${story(c)}" target="_blank" rel="noopener" aria-label="Read the story of ${c.who}">Read story →</a></figure>`).join("")}</div>
-    <div class="turn"><div class="dots" aria-hidden="true">${CASES.map(() => "<i></i>").join("")}</div><div class="arrows"><button data-step="-1" aria-label="Previous story">←</button><button data-step="1" aria-label="Next story">→</button></div></div>
-  </div>`;
-const shots = [...say.querySelectorAll(".shots img")], quotes = [...say.querySelectorAll(".quotes figure")], dots = [...say.querySelectorAll(".dots i")];
+const car = $("#slides"), rail = car.querySelector(".bnrail"), dots = car.querySelector(".dots");
+rail.innerHTML = NEWS.map(([tag, title, text, img, pos, id]) => `<article class="bn"><div><small>${tag}</small><h3>${title}</h3><p>${text}</p><a class="btn" href="${url(id)}" target="_blank" rel="noopener">Learn more →</a></div><img src="${img}" alt="" style="object-position:${pos}"></article>`).join("");
+dots.innerHTML = NEWS.map(([, title], i) => `<button data-slide="${i}" aria-label="${title}"></button>`).join("");
 let at = 0;
 function show(i) {
-  at = (i + CASES.length) % CASES.length;
-  [shots, quotes, dots].forEach(set => set.forEach((el, k) => el.classList.toggle("on", k === at)));
-  quotes.forEach((q, k) => q.inert = k !== at);
+  at = (i + NEWS.length) % NEWS.length;
+  rail.style.transform = `translateX(calc(${-at} * (100% + var(--gap))))`;
+  [...rail.children].forEach((f, k) => f.inert = k !== at);
+  [...dots.children].forEach((d, k) => { d.classList.toggle("on", k === at); d.setAttribute("aria-current", k === at); });
 }
-say.addEventListener("click", e => { const b = e.target.closest("[data-step]"); if (b) show(at + +b.dataset.step); });
+car.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  show(b.dataset.slide !== undefined ? +b.dataset.slide : at + +b.dataset.step);
+});
+setInterval(() => { if (!reduce && !document.hidden && !car.matches(":hover, :focus-within")) show(at + 1); }, 6000);
 show(0);
+
+/* ---------- get in touch: the cards move the map ---------- */
+$$(".place").forEach(b => b.addEventListener("click", () => {
+  $("#map").src = b.dataset.map;
+  $$(".place").forEach(p => { p.classList.toggle("on", p === b); p.setAttribute("aria-pressed", p === b); });
+}));
 
 /* ---------- partners: two identical runs make a seamless loop ---------- */
 const LOGOS = ["bbk", "bibf", "coursera", "export-bahrain", "general-assembly", "hope", "kfh", "localized", "skills-union", "zoho"];
 const run = hidden => LOGOS.map(l => `<div${hidden ? ' aria-hidden="true"' : ""}><img class="${l}" src="../assets/img/partners/${l}.png" alt="${hidden ? "" : l.replace(/-/g, " ")}"></div>`).join("");
 $("#logos").innerHTML = run(false) + run(true);
+
+/* ---------- resources: a chip filters the row, a second click shows everything again ---------- */
+$$(".filters button").forEach(b => b.addEventListener("click", () => {
+  const f = b.classList.contains("on") ? null : b.dataset.f;
+  $$(".filters button").forEach(x => { x.classList.toggle("on", x.dataset.f === f); x.setAttribute("aria-pressed", x.dataset.f === f); });
+  $$(".feedrow .fc").forEach(c => c.hidden = !!f && c.dataset.kind !== f);
+  $$(".fbtns [data-for]").forEach(a => a.hidden = !!f && a.dataset.for !== f);
+  $(".feedrow").scrollLeft = 0;
+}));
+
+$$("[data-feed]").forEach(b => b.addEventListener("click", () => {
+  const row = $(".feedrow");
+  row.scrollBy({ left: +b.dataset.feed * (row.clientWidth + 20), behavior: reduce ? "auto" : "smooth" });
+}));
 
 /* ---------- footer feedback (prototype) ---------- */
 $("#useful").addEventListener("click", e => { if (e.target.closest("button")) $("#useful").innerHTML = "<b>Thank you. This is a prototype, nothing was sent.</b>"; });
@@ -144,11 +182,20 @@ $$(".rv,.split").forEach(el => io.observe(el));
 
 /* ---------- impact: each number counts with the scroll, from the bottom edge up to 70% of the screen ---------- */
 const nums = $$("[data-to]");
+const field = $("#field");
+const MARK = new Path2D("M0 600 L409.8 283.7 C467.7 240.3 502 171 502 98.6 L502 0 L92.2 316.3 C34.3 359.7 0 429 0 501.4 Z");
+const hit = document.createElement("canvas").getContext("2d"), pts2 = [];
+for (let y = 9; y < 600; y += 23) for (let x = 9; x < 502; x += 23) if (hit.isPointInPath(MARK, x, y)) pts2.push([x, y]);
+pts2.sort((a, b) => a[1] - b[1] || b[0] - a[0]); /* they light up from the top */
+field.innerHTML = `<svg viewBox="0 0 502 600">${pts2.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="8"${i % 7 === 3 ? ' class="hot"' : ""}/>`).join("")}</svg>`;
+const squares = [...field.querySelectorAll("circle")];
+if (reduce) squares.forEach(d => d.classList.add("on"));
 function countScroll() {
   if (reduce) return;
   nums.forEach(el => {
     const t = clamp((innerHeight - el.parentElement.getBoundingClientRect().top) / (innerHeight * .3));
     el.textContent = (+el.dataset.to * t).toFixed((el.dataset.to.split(".")[1] || "").length);
+    if (el.dataset.to === "300") squares.forEach((d, i) => d.classList.toggle("on", i < squares.length * t));
   });
 }
 
