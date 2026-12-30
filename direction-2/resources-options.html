@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>News and events – layout options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css?v=1">
+<link rel="stylesheet" href="d2.css?v=40">
+<style>
+body{background:#fff;color:var(--navy)}
+.alt{padding:96px 0}
+.alt h2{font-size:var(--h2);line-height:1.1;letter-spacing:-.03em}
+.opt{padding:18px 0;color:var(--red);font-weight:700;font-size:.9rem;border-bottom:1px solid #DCE6F5}.opt span{display:block}
+.evline{display:flex;align-items:center;gap:28px;margin-top:40px;padding:18px 0;border-block:1px solid #C9D6EA}
+.evlabel{flex:none;width:96px;line-height:1.35;color:var(--red)}
+.evrow{flex:1;min-width:0;display:grid;grid-auto-flow:column;grid-auto-columns:calc(100% / 3);overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory}
+.evrow::-webkit-scrollbar{display:none}
+.ev1{display:flex;align-items:center;gap:16px;padding:4px 22px;border-left:1px solid #C9D6EA;scroll-snap-align:start}
+.ev1 em{flex:none;font-style:normal;font-size:1.55rem;font-weight:600;letter-spacing:-.03em;white-space:nowrap}
+.ev1 b{display:block;font-size:.9rem;font-weight:600;line-height:1.35}
+.ev1 time{display:block;margin-top:3px;font-size:.8rem;color:#5A6489}
+.ev1:hover b,.ev1:hover em{color:var(--royal,#20418A)}.ev1:hover b{text-decoration:underline}
+.evline .sarr{flex:none;display:flex;gap:8px}
+.nrow4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:56px}
+.links{display:flex;gap:32px;margin-top:30px;font-weight:700}.links a:hover{color:var(--red)}
+@media(max-width:900px){.evline{flex-wrap:wrap;gap:16px}.evlabel{width:auto;margin-right:auto}.evline .sarr{order:1}.evrow{order:2;flex:none;width:100%;grid-auto-columns:88%}.ev1{padding:4px 16px 4px 0;border-left:0}.nrow4{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:82%;overflow-x:auto;scrollbar-width:none}}
+</style>
+</head>
+<body>
+<p class="opt"><span class="wrap">Alternative · events as a line strip on top, news cards underneath</span></p>
+<section class="alt"><div class="wrap">
+  <h2>What’s new at Tamkeen</h2>
+  <div class="evline"><b class="evlabel">Upcoming events</b>
+  <div class="evrow"><a class="ev1" href="#"><em>15 Dec</em><span><b>Virtual Introductory Session – Arabic</b><time>10:00 · Online</time></span></a><a class="ev1" href="#"><em>05 Jan</em><span><b>Virtual Introductory Session – English</b><time>10:00 · Online</time></span></a><a class="ev1" href="#"><em>12 Jan</em><span><b>Virtual Introductory Session – Arabic</b><time>10:00 · Online</time></span></a><a class="ev1" href="#"><em>19 Jan</em><span><b>Virtual Introductory Session – English</b><time>10:00 · Online</time></span></a><a class="ev1" href="#"><em>26 Jan</em><span><b>Virtual Introductory Session – Arabic</b><time>10:00 · Online</time></span></a><a class="ev1" href="#"><em>02 Feb</em><span><b>Virtual Introductory Session – English</b><time>10:00 · Online</time></span></a></div>
+  <div class="sarr"><button data-dir="-1" aria-label="Previous events">←</button><button data-dir="1" aria-label="Next events">→</button></div></div>
+  <div class="nrow4"><a class="fc fc-n" href="#"><img src="img/news-team.jpg" alt=""><span class="meta"><small>News</small><time>2 Dec 2026</time></span><b>New program helps Bahraini enterprises adopt digital tools and AI</b></a><a class="fc fc-n" href="#"><img src="img/news-gateway.jpg" alt=""><span class="meta"><small>News</small><time>2 Dec 2026</time></span><b>On the sidelines of Gateway Gulf 2026: Tamkeen signs MoU ...</b></a><a class="fc fc-n" href="#"><img src="../assets/img/FOTC3121-copy.jpg" alt=""><span class="meta"><small>News</small><time>24 Nov 2026</time></span><b>Agreement signed to expand training for Bahraini jobseekers</b></a><a class="fc fc-n" href="#"><img src="../assets/img/Nuof-Al-Huseini-Naseem-International-School-729x487.jpg" alt=""><span class="meta"><small>News</small><time>18 Nov 2026</time></span><b>More than one thousand Bahrainis complete specialised training</b></a></div>
+  <div class="links"><a href="#">All news →</a><a href="#">All events →</a></div>
+</div></section>
+<script>
+document.querySelectorAll('a[href="#"]').forEach(a => a.addEventListener("click", e => e.preventDefault()));
+document.querySelectorAll("[data-dir]").forEach(b => b.addEventListener("click", () => {
+  const t = document.querySelector(".evrow");
+  t.scrollBy({ left: +b.dataset.dir * (t.firstElementChild.offsetWidth), behavior: "smooth" });
+}));
+</script>
+</body>
+</html>
